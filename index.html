@@ -3,7 +3,7 @@
 <title>Professional Daily Logbook</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef2f6;color:#111}
-header{background:#0f2a44;color:#fff;padding:18px 14px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.85}
+header{background:#fff;color:#111;padding:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}header h1{margin:0;font-size:22px;color:#0f2a44}header p{margin:6px 0 0;color:#666}
 .top{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px}.top div{background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 2px 8px #0001}
 .top label{font-size:12px;color:#666}.top input,.top select{border:1px solid #ccc;border-radius:6px;padding:7px;width:170px}
 .wrap{max-width:1150px;margin:auto;padding:0 12px 30px}
@@ -18,7 +18,7 @@ input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;text-align:
 .btn{background:#0f2a44;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
 .small{font-size:12px;color:#666}.total{background:#eef4ff;font-weight:700}
 </style></head><body>
-<header><h1>PROFESSIONAL DAILY LOGBOOK</h1><p>Generator • WAPDA • LPG | Yesterday Report vs Today Report | Monthly Report</p></header>
+<header><img src="logo.jpg" style="width:110px;height:auto;border-radius:8px"><div style="text-align:left"><h1>PROFESSIONAL DAILY LOGBOOK</h1><p>BWP Premier Best Western<br>Generator • WAPDA • LPG | Yesterday Report vs Today Report | Monthly Report</p></div></header>
 <div class="top">
 <div><label>Date</label><br><input type="date" id="date"></div>
 <div><label>Shift</label><br><select id="shift"><option>Day</option><option>Night</option></select></div>
@@ -26,15 +26,12 @@ input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;text-align:
 <div><label>Operator Name</label><br><input id="operator" placeholder="Operator"></div>
 </div>
 <div class="wrap">
-
-<!-- GENSET -->
 <div class="card"><h2>1. GENSET LOG</h2><div class="sub">Formula: Present - Previous = Difference Hours | Difference x Diesel Factor = Daily Diesel Consumption (Litres)</div>
 <table><tr><th>Genset</th><th>Previous Reading</th><th>Present Reading</th><th>Difference (Hrs)</th><th>Diesel Factor (L/Hr)</th><th>Daily Diesel Consumption (L)</th><th>Daily Diesel Purchased (L)</th></tr>
 <tr><td><b>Genset 1</b><br><input id="g1name" value="Genset 1 - 500 KVA"></td><td><input type="number" id="g1prev" step="0.1"></td><td><input type="number" id="g1pres" step="0.1"></td><td><input readonly id="g1diff"></td><td><input type="number" id="g1fac" value="28"></td><td><input readonly id="g1cons"></td><td><input type="number" id="g1purch"></td></tr>
 <tr><td><b>Genset 2</b><br><input id="g2name" value="Genset 2 - 350 KVA"></td><td><input type="number" id="g2prev" step="0.1"></td><td><input type="number" id="g2pres" step="0.1"></td><td><input readonly id="g2diff"></td><td><input type="number" id="g2fac" value="22"></td><td><input readonly id="g2cons"></td><td><input type="number" id="g2purch"></td></tr>
 <tr><td><b>Genset 3</b><br><input id="g3name" value="Genset 3 - 250 KVA"></td><td><input type="number" id="g3prev" step="0.1"></td><td><input type="number" id="g3pres" step="0.1"></td><td><input readonly id="g3diff"></td><td><input type="number" id="g3fac" value="18"></td><td><input readonly id="g3cons"></td><td><input type="number" id="g3purch"></td></tr>
 <tr class="total"><td>TOTAL</td><td>-</td><td>-</td><td id="gtotdiff">0</td><td>-</td><td id="gtotcons">0</td><td id="gtotpurch">0</td></tr></table>
-
 <h3 style="margin-top:18px">Maintenance Status - 200 Hours Service Interval</h3>
 <div id="maint"></div>
 <div class="grid" style="margin-top:14px">
@@ -43,8 +40,6 @@ input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;text-align:
 </div>
 <div style="margin-top:12px"><b>MONTHLY REPORT - GENSET</b><div id="mG" class="small"></div></div>
 </div>
-
-<!-- WAPDA -->
 <div class="card"><h2>2. WAPDA LOG</h2><div class="sub">T1: Present - Previous = Difference x MF 20 | T2: Present - Previous = Difference x MF 20 | Total = T1 + T2</div>
 <table><tr><th>Meter</th><th>Previous Reading</th><th>Present Reading</th><th>Difference</th><th>MF</th><th>Units (kWh)</th></tr>
 <tr><td><b>T1</b></td><td><input type="number" id="t1prev"></td><td><input type="number" id="t1pres"></td><td><input readonly id="t1diff"></td><td><input readonly value="20"></td><td><input readonly id="t1units"></td></tr>
@@ -52,14 +47,11 @@ input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;text-align:
 <tr class="total"><td>TOTAL WAPDA</td><td colspan="4">T1 Units + T2 Units</td><td id="wtot">0</td></tr></table>
 <div class="grid" style="margin-top:14px"><div><b>YESTERDAY REPORT - WAPDA</b><div id="yW" class="small">No yesterday data yet.</div></div><div><b>TODAY REPORT - WAPDA</b><div id="tW" class="small"></div></div></div>
 <div style="margin-top:12px"><b>MONTHLY REPORT - WAPDA</b><div id="mW" class="small"></div></div></div>
-
-<!-- LPG -->
 <div class="card"><h2>3. LPG LOG</h2><div class="sub">Daily Purchased Cylinders | Connected Cylinders | Backup Cylinders Available</div>
 <table><tr><th>Daily Purchased Cylinders</th><th>Connected Cylinders</th><th>Backup Cylinders</th><th>Total Available (Connected + Backup)</th></tr>
 <tr><td><input type="number" id="lpgPurch" value="0"></td><td><input type="number" id="lpgConn" value="0"></td><td><input type="number" id="lpgBack" value="0"></td><td><input readonly id="lpgTot"></td></tr></table>
 <div class="grid" style="margin-top:14px"><div><b>YESTERDAY REPORT - LPG</b><div id="yL" class="small">No yesterday data yet.</div></div><div><b>TODAY REPORT - LPG</b><div id="tL" class="small"></div></div></div>
 <div style="margin-top:12px"><b>MONTHLY REPORT - LPG</b><div id="mL" class="small"></div></div></div>
-
 <button class="btn" onclick="save()">✅ SAVE TODAY'S REPORT (Auto Save ON)</button>
 <p class="small" style="text-align:center">Data is saved in this browser. Yesterday data is taken from previous date entry. For Monthly Report, enter daily data regularly.</p>
 </div>
@@ -79,11 +71,9 @@ let td1=val('t1pres')-val('t1prev'),td2=val('t2pres')-val('t2prev');
 set('t1diff',td1);set('t2diff',td2);set('t1units',td1*20);set('t2units',td2*20);
 document.getElementById('wtot').innerText=(td1*20+td2*20);
 set('lpgTot',val('lpgConn')+val('lpgBack'));
-// maintenance: use present reading modulo 200 as example, editable via hours since service stored in localStorage per genset
 let mHTML='';
 [1,2,3].forEach(n=>{
  let hrs=parseFloat(localStorage.getItem('maint'+n)||0);
- // if user updates present, hours since service increases roughly - we keep manual: click to reset after service
  let pct=Math.min(100,hrs/200*100);
  let col=hrs>=200?'#d32f2f':hrs>=150?'#f9a825':'#22a355';
  let cls=hrs>=200?'danger':hrs>=150?'warn':'ok';
