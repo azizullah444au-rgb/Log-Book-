@@ -1,107 +1,167 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Professional Daily Logbook</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalam Log Book</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef2f6;color:#111}
-header{background:#fff;color:#111;padding:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}header h1{margin:0;font-size:22px;color:#0f2a44}header p{margin:6px 0 0;color:#666}
-.top{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px}.top div{background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 2px 8px #0001}
-.top label{font-size:12px;color:#666}.top input,.top select{border:1px solid #ccc;border-radius:6px;padding:7px;width:170px}
-.wrap{max-width:1150px;margin:auto;padding:0 12px 30px}
-.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 3px 12px #0001}
-.card h2{margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:center}th{background:#0f2a44;color:#fff}
-input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;text-align:center}input[readonly]{background:#f2f6ff;font-weight:700}
-.green{background:#d9f7d9}.yellow{background:#fff3b0}.red{background:#ffd0d0}
-.bar{height:14px;background:#eee;border-radius:20px;overflow:hidden}.fill{height:100%;background:#22a355}
-.badge{padding:4px 10px;border-radius:20px;font-weight:700;font-size:12px}.ok{background:#d9f7d9}.warn{background:#fff3b0}.danger{background:#ffd0d0;color:#b00020}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-.btn{background:#0f2a44;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
-.small{font-size:12px;color:#666}.total{background:#eef4ff;font-weight:700}
-</style></head><body>
-<header><img src="logo.jpg" style="width:110px;height:auto;border-radius:8px"><div style="text-align:left"><h1>PROFESSIONAL DAILY LOGBOOK</h1><p>BWP Premier Best Western<br>Generator • WAPDA • LPG | Yesterday Report vs Today Report | Monthly Report</p></div></header>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f3d2e;color:#fff;padding:10px}
+.top{background:#0a2e22;border:2px solid #d4af37;border-radius:12px;padding:12px;text-align:center}
+.top h1{margin:5px 0;color:#ffd700;font-size:24px}
+.top p{margin:2px;color:#cfe8d8;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row label{flex:1;min-width:140px;background:#134e3a;padding:8px;border-radius:8px;font-size:13px}
+.row input,.row select{width:100%;padding:8px;margin-top:5px;border-radius:6px;border:1px solid #d4af37;background:#fff;color:#000;font-size:15px}
+.card{background:#f5f5f5;color:#000;border-radius:12px;padding:12px;margin:10px 0}
+.card h2{background:#0f3d2e;color:#ffd700;padding:10px;border-radius:8px;text-align:center;margin:0 0 10px;font-size:18px}
+.card h3{color:#0f3d2e;margin:10px 0 5px;border-bottom:2px solid #d4af37;padding-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#0f3d2e;color:#fff;padding:8px}
+td{padding:6px;border-bottom:1px solid #ccc;text-align:center}
+td:first-child{text-align:left;font-weight:bold}
+input[type=number]{width:100%;padding:8px;border:1px solid #999;border-radius:6px;font-size:15px}
+.readonly{background:#fff8c5 !important;font-weight:bold}
+.total{background:#0f3d2e;color:#ffd700;font-weight:bold}
+button{width:100%;padding:13px;margin:5px 0;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+.save{background:#d4af37;color:#000}
+.print{background:#fff;color:#0f3d2e}
+.reset{background:#c0392b;color:#fff}
+.note{background:#fff3cd;color:#000;padding:10px;border-radius:8px;font-size:13px;text-align:center}
+@media print{body{background:#fff;color:#000}button,.note{display:none}.top,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
 <div class="top">
-<div><label>Date</label><br><input type="date" id="date"></div>
-<div><label>Shift</label><br><select id="shift"><option>Day</option><option>Night</option></select></div>
-<div><label>Site / Location</label><br><input id="site" placeholder="Site Name"></div>
-<div><label>Operator Name</label><br><input id="operator" placeholder="Operator"></div>
+<h1>🌲 KALAM LOG BOOK 🌲</h1>
+<p>Daily Energy / Diesel / Solar Record</p>
+<p>Auto Calculation System - Kuch bhi haath se hisaab nahi karna</p>
 </div>
-<div class="wrap">
-<div class="card"><h2>1. GENSET LOG</h2><div class="sub">Formula: Present - Previous = Difference Hours | Difference x Diesel Factor = Daily Diesel Consumption (Litres)</div>
-<table><tr><th>Genset</th><th>Previous Reading</th><th>Present Reading</th><th>Difference (Hrs)</th><th>Diesel Factor (L/Hr)</th><th>Daily Diesel Consumption (L)</th><th>Daily Diesel Purchased (L)</th></tr>
-<tr><td><b>Genset 1</b><br><input id="g1name" value="Genset 1 - 500 KVA"></td><td><input type="number" id="g1prev" step="0.1"></td><td><input type="number" id="g1pres" step="0.1"></td><td><input readonly id="g1diff"></td><td><input type="number" id="g1fac" value="28"></td><td><input readonly id="g1cons"></td><td><input type="number" id="g1purch"></td></tr>
-<tr><td><b>Genset 2</b><br><input id="g2name" value="Genset 2 - 350 KVA"></td><td><input type="number" id="g2prev" step="0.1"></td><td><input type="number" id="g2pres" step="0.1"></td><td><input readonly id="g2diff"></td><td><input type="number" id="g2fac" value="22"></td><td><input readonly id="g2cons"></td><td><input type="number" id="g2purch"></td></tr>
-<tr><td><b>Genset 3</b><br><input id="g3name" value="Genset 3 - 250 KVA"></td><td><input type="number" id="g3prev" step="0.1"></td><td><input type="number" id="g3pres" step="0.1"></td><td><input readonly id="g3diff"></td><td><input type="number" id="g3fac" value="18"></td><td><input readonly id="g3cons"></td><td><input type="number" id="g3purch"></td></tr>
-<tr class="total"><td>TOTAL</td><td>-</td><td>-</td><td id="gtotdiff">0</td><td>-</td><td id="gtotcons">0</td><td id="gtotpurch">0</td></tr></table>
-<h3 style="margin-top:18px">Maintenance Status - 200 Hours Service Interval</h3>
-<div id="maint"></div>
-<div class="grid" style="margin-top:14px">
-<div><b>YESTERDAY REPORT - GENSET</b><div id="yG" class="small">No yesterday data yet.</div></div>
-<div><b>TODAY REPORT - GENSET</b><div id="tG" class="small"></div></div>
+
+<div class="row">
+<label>Date <input type="date" id="date"></label>
+<label>Month <input type="text" id="month" placeholder="November"></label>
+<label>Year <input type="number" id="year" value="2026"></label>
+<label>Shift <select id="shift"><option>Morning</option><option>Evening</option><option>Night</option></select></label>
+<label>Duty Officer <input type="text" id="duty" placeholder="Name"></label>
 </div>
-<div style="margin-top:12px"><b>MONTHLY REPORT - GENSET</b><div id="mG" class="small"></div></div>
+
+<!-- WAPDA -->
+<div class="card">
+<h2>⚡ WAPDA TRANSFORMERS</h2>
+<h3>Transformer 1 - 200 KVA</h3>
+<table>
+<tr><th>Detail</th><th>Value</th></tr>
+<tr><td>Previous Reading</td><td><input type="number" id="t1prev" placeholder="0"></td></tr>
+<tr><td>Present Reading</td><td><input type="number" id="t1pres" placeholder="0"></td></tr>
+<tr><td>Difference</td><td><input type="number" id="t1diff" class="readonly" readonly></td></tr>
+<tr><td>Meter Factor (MF)</td><td><input type="number" id="t1mf" value="1"></td></tr>
+<tr><td>Total KWH</td><td><input type="number" id="t1kwh" class="readonly" readonly></td></tr>
+</table>
+<h3>Transformer 2 - 200 KVA</h3>
+<table>
+<tr><th>Detail</th><th>Value</th></tr>
+<tr><td>Previous Reading</td><td><input type="number" id="t2prev" placeholder="0"></td></tr>
+<tr><td>Present Reading</td><td><input type="number" id="t2pres" placeholder="0"></td></tr>
+<tr><td>Difference</td><td><input type="number" id="t2diff" class="readonly" readonly></td></tr>
+<tr><td>Meter Factor (MF)</td><td><input type="number" id="t2mf" value="1"></td></tr>
+<tr><td>Total KWH</td><td><input type="number" id="t2kwh" class="readonly" readonly></td></tr>
+</table>
+<table><tr class="total"><td>Total WAPDA KWH</td><td id="wapdaTotal">0</td></tr></table>
 </div>
-<div class="card"><h2>2. WAPDA LOG</h2><div class="sub">T1: Present - Previous = Difference x MF 20 | T2: Present - Previous = Difference x MF 20 | Total = T1 + T2</div>
-<table><tr><th>Meter</th><th>Previous Reading</th><th>Present Reading</th><th>Difference</th><th>MF</th><th>Units (kWh)</th></tr>
-<tr><td><b>T1</b></td><td><input type="number" id="t1prev"></td><td><input type="number" id="t1pres"></td><td><input readonly id="t1diff"></td><td><input readonly value="20"></td><td><input readonly id="t1units"></td></tr>
-<tr><td><b>T2</b></td><td><input type="number" id="t2prev"></td><td><input type="number" id="t2pres"></td><td><input readonly id="t2diff"></td><td><input readonly value="20"></td><td><input readonly id="t2units"></td></tr>
-<tr class="total"><td>TOTAL WAPDA</td><td colspan="4">T1 Units + T2 Units</td><td id="wtot">0</td></tr></table>
-<div class="grid" style="margin-top:14px"><div><b>YESTERDAY REPORT - WAPDA</b><div id="yW" class="small">No yesterday data yet.</div></div><div><b>TODAY REPORT - WAPDA</b><div id="tW" class="small"></div></div></div>
-<div style="margin-top:12px"><b>MONTHLY REPORT - WAPDA</b><div id="mW" class="small"></div></div></div>
-<div class="card"><h2>3. LPG LOG</h2><div class="sub">Daily Purchased Cylinders | Connected Cylinders | Backup Cylinders Available</div>
-<table><tr><th>Daily Purchased Cylinders</th><th>Connected Cylinders</th><th>Backup Cylinders</th><th>Total Available (Connected + Backup)</th></tr>
-<tr><td><input type="number" id="lpgPurch" value="0"></td><td><input type="number" id="lpgConn" value="0"></td><td><input type="number" id="lpgBack" value="0"></td><td><input readonly id="lpgTot"></td></tr></table>
-<div class="grid" style="margin-top:14px"><div><b>YESTERDAY REPORT - LPG</b><div id="yL" class="small">No yesterday data yet.</div></div><div><b>TODAY REPORT - LPG</b><div id="tL" class="small"></div></div></div>
-<div style="margin-top:12px"><b>MONTHLY REPORT - LPG</b><div id="mL" class="small"></div></div></div>
-<button class="btn" onclick="save()">✅ SAVE TODAY'S REPORT (Auto Save ON)</button>
-<p class="small" style="text-align:center">Data is saved in this browser. Yesterday data is taken from previous date entry. For Monthly Report, enter daily data regularly.</p>
+
+<!-- GENSET -->
+<div class="card">
+<h2>🛢️ DIESEL GENSET</h2>
+<h3>Genset 1 - 500 KVA</h3>
+<table>
+<tr><th>Detail</th><th>Value</th></tr>
+<tr><td>Previous Reading</td><td><input type="number" id="g1prev" placeholder="0"></td></tr>
+<tr><td>Present Reading</td><td><input type="number" id="g1pres" placeholder="0"></td></tr>
+<tr><td>Difference</td><td><input type="number" id="g1diff" class="readonly" readonly></td></tr>
+<tr><td>Meter Factor (MF)</td><td><input type="number" id="g1mf" value="1"></td></tr>
+<tr><td>Total KWH</td><td><input type="number" id="g1kwh" class="readonly" readonly></td></tr>
+<tr><td>Running Hours</td><td><input type="number" id="g1hrs" placeholder="0"></td></tr>
+<tr><td>Diesel Used (Liters)</td><td><input type="number" id="g1diesel" placeholder="0"></td></tr>
+</table>
+<h3>Genset 2 - 500 KVA</h3>
+<table>
+<tr><th>Detail</th><th>Value</th></tr>
+<tr><td>Previous Reading</td><td><input type="number" id="g2prev" placeholder="0"></td></tr>
+<tr><td>Present Reading</td><td><input type="number" id="g2pres" placeholder="0"></td></tr>
+<tr><td>Difference</td><td><input type="number" id="g2diff" class="readonly" readonly></td></tr>
+<tr><td>Meter Factor (MF)</td><td><input type="number" id="g2mf" value="1"></td></tr>
+<tr><td>Total KWH</td><td><input type="number" id="g2kwh" class="readonly" readonly></td></tr>
+<tr><td>Running Hours</td><td><input type="number" id="g2hrs" placeholder="0"></td></tr>
+<tr><td>Diesel Used (Liters)</td><td><input type="number" id="g2diesel" placeholder="0"></td></tr>
+</table>
+<table>
+<tr class="total"><td>Total Genset KWH</td><td id="genTotal">0</td></tr>
+<tr class="total"><td>Total Diesel (Liters)</td><td id="dieselTotal">0</td></tr>
+<tr class="total"><td>Total Running Hours</td><td id="hrsTotal">0</td></tr>
+</table>
 </div>
+
+<!-- SOLAR -->
+<div class="card">
+<h2>☀️ SOLAR SYSTEM</h2>
+<table>
+<tr><th>Detail</th><th>Value</th></tr>
+<tr><td>Previous Reading</td><td><input type="number" id="sprev" placeholder="0"></td></tr>
+<tr><td>Present Reading</td><td><input type="number" id="spres" placeholder="0"></td></tr>
+<tr><td>Difference</td><td><input type="number" id="sdiff" class="readonly" readonly></td></tr>
+<tr><td>Total Solar KWH</td><td><input type="number" id="skwh" class="readonly" readonly></td></tr>
+</table>
+</div>
+
+<!-- GRAND TOTAL -->
+<div class="card">
+<h2>📊 GRAND TOTAL</h2>
+<table>
+<tr class="total"><td>WAPDA + Genset + Solar</td><td id="grandTotal">0</td></tr>
+</table>
+<div class="note">Jaise hi tum Previous / Present likhoge, Difference aur KWH khud aa jayega. Save dabane ki zaroorat nahi, sab khud save hota rahega.</div>
+</div>
+
+<button class="save" onclick="saveData()">💾 SAVE DATA</button>
+<button class="print" onclick="window.print()">🖨️ PRINT / PDF</button>
+<button class="reset" onclick="clearAll()">🗑️ CLEAR ALL</button>
+
 <script>
-let ids=["date","shift","site","operator","g1name","g1prev","g1pres","g1fac","g1purch","g2name","g2prev","g2pres","g2fac","g2purch","g3name","g3prev","g3pres","g3fac","g3purch","t1prev","t1pres","t2prev","t2pres","lpgPurch","lpgConn","lpgBack"];
-function val(id){return parseFloat(document.getElementById(id).value)||0}
-function set(id,v){document.getElementById(id).value=v}
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function s(id,val){document.getElementById(id).value=Math.round(val*100)/100}
 function calc(){
-let d1=val('g1pres')-val('g1prev'),d2=val('g2pres')-val('g2prev'),d3=val('g3pres')-val('g3prev');
-set('g1diff',d1.toFixed(1));set('g2diff',d2.toFixed(1));set('g3diff',d3.toFixed(1));
-let c1=d1*val('g1fac'),c2=d2*val('g2fac'),c3=d3*val('g3fac');
-set('g1cons',c1.toFixed(1));set('g2cons',c2.toFixed(1));set('g3cons',c3.toFixed(1));
-document.getElementById('gtotdiff').innerText=(d1+d2+d3).toFixed(1);
-document.getElementById('gtotcons').innerText=(c1+c2+c3).toFixed(1);
-document.getElementById('gtotpurch').innerText=(val('g1purch')+val('g2purch')+val('g3purch')).toFixed(1);
-let td1=val('t1pres')-val('t1prev'),td2=val('t2pres')-val('t2prev');
-set('t1diff',td1);set('t2diff',td2);set('t1units',td1*20);set('t2units',td2*20);
-document.getElementById('wtot').innerText=(td1*20+td2*20);
-set('lpgTot',val('lpgConn')+val('lpgBack'));
-let mHTML='';
-[1,2,3].forEach(n=>{
- let hrs=parseFloat(localStorage.getItem('maint'+n)||0);
- let pct=Math.min(100,hrs/200*100);
- let col=hrs>=200?'#d32f2f':hrs>=150?'#f9a825':'#22a355';
- let cls=hrs>=200?'danger':hrs>=150?'warn':'ok';
- let txt=hrs>=200?'⚠️ MAINTENANCE DUE - 200 HRS COMPLETED':hrs>=150?'⚠️ MAINTENANCE SOON':'✅ OK - GREEN';
- mHTML+=<div style="margin:8px 0"><b>Genset ${n}</b> - ${hrs} / 200 Hrs <span class="badge ${cls}">${txt}</span> <button onclick="resetMaint(${n})">Reset After Maintenance</button> <button onclick="addMaint(${n})">+10 Hrs</button><div class="bar"><div class="fill" style="width:${pct}%;background:${col}"></div></div></div>;
-});
-document.getElementById('maint').innerHTML=mHTML;
-document.getElementById('tG').innerHTML=G1: ${d1.toFixed(1)} Hrs, ${c1.toFixed(1)} L Consumed, ${val('g1purch')} L Purchased<br>G2: ${d2.toFixed(1)} Hrs, ${c2.toFixed(1)} L, ${val('g2purch')} L<br>G3: ${d3.toFixed(1)} Hrs, ${c3.toFixed(1)} L, ${val('g3purch')} L;
-document.getElementById('tW').innerHTML=T1: ${td1*20} Units | T2: ${td2*20} Units | Total: ${td1*20+td2*20} Units;
-document.getElementById('tL').innerHTML=Purchased: ${val('lpgPurch')} | Connected: ${val('lpgConn')} | Backup: ${val('lpgBack')} | Total: ${val('lpgConn')+val('lpgBack')};
-showHistory();
+let t1d=v('t1pres')-v('t1prev'); if(t1d<0)t1d=0;
+let t2d=v('t2pres')-v('t2prev'); if(t2d<0)t2d=0;
+let g1d=v('g1pres')-v('g1prev'); if(g1d<0)g1d=0;
+let g2d=v('g2pres')-v('g2prev'); if(g2d<0)g2d=0;
+let sd=v('spres')-v('sprev'); if(sd<0)sd=0;
+s('t1diff',t1d); s('t2diff',t2d); s('g1diff',g1d); s('g2diff',g2d); s('sdiff',sd);
+let t1k=t1d*v('t1mf'), t2k=t2d*v('t2mf'), g1k=g1d*v('g1mf'), g2k=g2d*v('g2mf');
+s('t1kwh',t1k); s('t2kwh',t2k); s('g1kwh',g1k); s('g2kwh',g2k); s('skwh',sd);
+let wap=t1k+t2k, gen=g1k+g2k, die=v('g1diesel')+v('g2diesel'), hrs=v('g1hrs')+v('g2hrs');
+document.getElementById('wapdaTotal').innerText=Math.round(wap*100)/100;
+document.getElementById('genTotal').innerText=Math.round(gen*100)/100;
+document.getElementById('dieselTotal').innerText=Math.round(die*100)/100;
+document.getElementById('hrsTotal').innerText=Math.round(hrs*100)/100;
+document.getElementById('grandTotal').innerText=Math.round((wap+gen+sd)*100)/100;
 }
-function resetMaint(n){localStorage.setItem('maint'+n,0);calc()}
-function addMaint(n){localStorage.setItem('maint'+n,(parseFloat(localStorage.getItem('maint'+n)||0)+10));calc()}
-function save(){let d={};ids.forEach(i=>d[i]=document.getElementById(i).value);let all=JSON.parse(localStorage.getItem('logbook')||'{}');all[d.date]=d;localStorage.setItem('logbook',JSON.stringify(all));calc();alert('Saved for '+d.date)}
-function showHistory(){let all=JSON.parse(localStorage.getItem('logbook')||'{}');let dt=new Date(document.getElementById('date').value);dt.setDate(dt.getDate()-1);let y=dt.toISOString().slice(0,10);let yd=all[y];
-if(yd){document.getElementById('yG').innerHTML=Date: ${y}<br>G1 Diff: ${(yd.g1pres-yd.g1prev||0).toFixed(1)} Hrs, Cons: ${((yd.g1pres-yd.g1prev||0)*yd.g1fac).toFixed(1)} L, Purch: ${yd.g1purch} L<br>G2 Diff: ${(yd.g2pres-yd.g2prev||0).toFixed(1)} Hrs, Cons: ${((yd.g2pres-yd.g2prev||0)*yd.g2fac).toFixed(1)} L, Purch: ${yd.g2purch} L<br>G3 Diff: ${(yd.g3pres-yd.g3prev||0).toFixed(1)} Hrs, Cons: ${((yd.g3pres-yd.g3prev||0)*yd.g3fac).toFixed(1)} L, Purch: ${yd.g3purch} L;
-document.getElementById('yW').innerHTML=T1: ${(yd.t1pres-yd.t1prev||0)*20} Units | T2: ${(yd.t2pres-yd.t2prev||0)*20} Units | Total: ${((yd.t1pres-yd.t1prev||0)+(yd.t2pres-yd.t2prev||0))*20};
-document.getElementById('yL').innerHTML=Purchased: ${yd.lpgPurch} | Connected: ${yd.lpgConn} | Backup: ${yd.lpgBack};
+function saveData(){
+let d={}; document.querySelectorAll('input,select').forEach(e=>{d[e.id]=e.value});
+localStorage.setItem('kalam_log',JSON.stringify(d));
+alert('Save ho gaya!');
 }
-let month=document.getElementById('date').value.slice(0,7);let mgH=[0,0,0],mgC=0,mgP=0,mw=0,ml=0,count=0;
-Object.keys(all).forEach(k=>{if(k.startsWith(month)){count++;let e=all[k];mgH[0]+= (+e.g1pres-+e.g1prev||0);mgH[1]+= (+e.g2pres-+e.g2prev||0);mgH[2]+= (+e.g3pres-+e.g3prev||0);mgC+= ((+e.g1pres-+e.g1prev||0)*e.g1fac)+((+e.g2pres-+e.g2prev||0)*e.g2fac)+((+e.g3pres-+e.g3prev||0)*e.g3fac);mgP+= (+e.g1purch||0)+(+e.g2purch||0)+(+e.g3purch||0);mw+= ((+e.t1pres-+e.t1prev||0)+( +e.t2pres-+e.t2prev||0))*20;ml+= (+e.lpgPurch||0)}});
-document.getElementById('mG').innerHTML=Days Entered: ${count} | G1 Total: ${mgH[0].toFixed(1)} Hrs | G2 Total: ${mgH[1].toFixed(1)} Hrs | G3 Total: ${mgH[2].toFixed(1)} Hrs | Total Diesel Consumed: ${mgC.toFixed(1)} L | Total Diesel Purchased: ${mgP.toFixed(1)} L;
-document.getElementById('mW').innerHTML=Total WAPDA Units This Month: ${mw} Units (T1+T2) | Days: ${count};
-document.getElementById('mL').innerHTML=Total LPG Purchased This Month: ${ml} Cylinders | Days: ${count};
+function loadData(){
+let st=localStorage.getItem('kalam_log'); if(!st)return;
+let d=JSON.parse(st); for(let k in d){let e=document.getElementById(k); if(e)e.value=d[k]}
 }
-document.getElementById('date').value=new Date().toISOString().slice(0,10);
-ids.forEach(i=>{let el=document.getElementById(i);if(el)el.addEventListener('input',calc)});
-document.getElementById('date').addEventListener('change',()=>{let all=JSON.parse(localStorage.getItem('logbook')||'{}');let d=all[document.getElementById('date').value];if(d){ids.forEach(i=>{if(document.getElementById(i))document.getElementById(i).value=d[i]||''})}calc()});
-calc();
-</script></body></html>
+function clearAll(){if(confirm('Sab clear kar dun?')){localStorage.removeItem('kalam_log'); document.querySelectorAll('input').forEach(e=>{if(e.id!=='year')e.value=''}); calc();}}
+// AUTO CALCULATION - har likhne par
+document.querySelectorAll('input').forEach(e=>{e.addEventListener('input',()=>{calc(); saveData();})});
+document.querySelectorAll('select').forEach(e=>{e.addEventListener('change',saveData)});
+document.getElementById('date').valueAsDate=new Date();
+loadData(); calc();
+</script>
+</body>
+</html>
